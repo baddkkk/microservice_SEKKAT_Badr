@@ -1,0 +1,448 @@
+{
+  "info": {
+    "name": "Comptes Service - Badr Sekkat",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "REST (/api/comptes)",
+      "item": [
+        {
+          "name": "Liste des comptes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/comptes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comptes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Liste filtrée (EPARGNE)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/comptes?type=EPARGNE",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comptes"
+              ],
+              "query": [
+                {
+                  "key": "type",
+                  "value": "EPARGNE"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Compte par id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/comptes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comptes",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Créer un compte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/comptes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comptes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solde\": 5000.0,\n  \"type\": \"COURANT\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Modifier un compte",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/comptes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comptes",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solde\": 7000.0,\n  \"type\": \"EPARGNE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Supprimer un compte",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/comptes/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comptes",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Créer un compte invalide (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/comptes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "comptes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solde\": -5,\n  \"type\": \"COURANT\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Spring Data REST (/data)",
+      "item": [
+        {
+          "name": "Liste (HAL)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/data/comptes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "data",
+                "comptes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Projection mobile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/data/comptes?projection=mobile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "data",
+                "comptes"
+              ],
+              "query": [
+                {
+                  "key": "projection",
+                  "value": "mobile"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Projection resume",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/data/comptes?projection=resume",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "data",
+                "comptes"
+              ],
+              "query": [
+                {
+                  "key": "projection",
+                  "value": "resume"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Recherche byType",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/data/comptes/search/byType?t=COURANT",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "data",
+                "comptes",
+                "search",
+                "byType"
+              ],
+              "query": [
+                {
+                  "key": "t",
+                  "value": "COURANT"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Créer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/data/comptes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "data",
+                "comptes"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solde\": 100.0,\n  \"type\": \"EPARGNE\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "GraphQL (/graphql)",
+      "item": [
+        {
+          "name": "Tous les comptes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ comptes { id solde dateCreation type } }\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Compte par id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ compteById(id: 1) { id solde type } }\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Comptes par type",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"{ comptesByType(type: COURANT) { id solde } }\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Créer un compte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { saveCompte(compte: {solde: 4200, type: EPARGNE}) { id solde type } }\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Modifier un compte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { updateCompte(id: 1, compte: {solde: 9999, type: COURANT}) { id solde } }\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Supprimer un compte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation { deleteCompte(id: 1) }\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
